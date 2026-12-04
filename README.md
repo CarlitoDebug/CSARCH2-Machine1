@@ -3,7 +3,7 @@
 A web-based **Integer Arithmetic and Conversion Simulator** built for **CSARCH2 (Computer Architecture 2)** using **React, TypeScript, Vite**, and arbitrary-precision **`BigInt`** arithmetic (supporting **2-bit to 64-bit and beyond**).
 
 - **Live Deployment**: https://csarch-2-machine1.vercel.app/
-- **Video Walkthrough (YouTube)**: `TODO: Add your 5–8 minute YouTube walkthrough link here`
+- **Video Walkthrough (YouTube)**: [`YouTube Video Link`](https://youtu.be/Z9I8O7OwB9U)
 - **Analysis Write-Up**: [ANALYSIS.md](./ANALYSIS.md)
 - **Test Case Screenshots**: [docs/screenshots/](./docs/screenshots/)
 
