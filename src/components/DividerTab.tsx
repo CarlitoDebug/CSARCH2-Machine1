@@ -7,7 +7,6 @@ import {
   type InputFormat,
   type SignedMode,
 } from '../core/integerMachine';
-import { CopyButton } from './CopyButton';
 
 interface DividerTabProps {
   bits: number;
@@ -31,7 +30,8 @@ const DIVIDER_PRESETS: DividerPreset[] = [
   { label: '8-bit Dividend < Divisor (5 ÷ 12)', bits: 8, signedMode: 'unsigned', qRaw: '5', qFmt: 'decimal', mRaw: '12', mFmt: 'decimal' },
   { label: '8-bit Divide by Zero (25 ÷ 0)', bits: 8, signedMode: 'unsigned', qRaw: '25', qFmt: 'decimal', mRaw: '0', mFmt: 'decimal' },
   { label: '8-bit Signed (-25 ÷ 4)', bits: 8, signedMode: 'signed', qRaw: '-25', qFmt: 'decimal', mRaw: '4', mFmt: 'decimal' },
-  { label: '64-bit Large', bits: 64, signedMode: 'unsigned', qRaw: '1000000000000000000', qFmt: 'decimal', mRaw: '123456789', mFmt: 'decimal' },
+  { label: '4-bit Signed Overflow (-8 ÷ -1)', bits: 4, signedMode: 'signed', qRaw: '-8', qFmt: 'decimal', mRaw: '-1', mFmt: 'decimal' },
+  { label: '64-bit Large Input', bits: 64, signedMode: 'unsigned', qRaw: '1000000000000000000', qFmt: 'decimal', mRaw: '123456789', mFmt: 'decimal' },
 ];
 
 /**
@@ -224,7 +224,6 @@ export function DividerTab({ bits, onChangeBits }: DividerTabProps) {
               </div>
               <div className="kpi-sub" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.3rem' }}>
                 <span>{groupBinaryBits(result.quotientBinary!)}</span>
-                <CopyButton text={result.quotientBinary!} label="Q" />
               </div>
             </div>
 
@@ -235,7 +234,6 @@ export function DividerTab({ bits, onChangeBits }: DividerTabProps) {
               </div>
               <div className="kpi-sub" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.3rem' }}>
                 <span>{groupBinaryBits(result.remainderBinary!)}</span>
-                <CopyButton text={result.remainderBinary!} label="R" />
               </div>
             </div>
 

@@ -7,7 +7,6 @@ import {
   type InputFormat,
   type SignedMode,
 } from '../core/integerMachine';
-import { CopyButton } from './CopyButton';
 
 interface MultiplierTabProps {
   bits: number;
@@ -28,10 +27,10 @@ const MULTIPLIER_PRESETS: MultiplierPreset[] = [
   { label: '4-bit Normal (11 × 13)', bits: 4, signedMode: 'unsigned', mRaw: '11', mFmt: 'decimal', qRaw: '13', qFmt: 'decimal' },
   { label: '4-bit Binary Input (1011 × 1101)', bits: 4, signedMode: 'unsigned', mRaw: '1011', mFmt: 'binary', qRaw: '1101', qFmt: 'binary' },
   { label: '4-bit Zero (9 × 0)', bits: 4, signedMode: 'unsigned', mRaw: '9', mFmt: 'decimal', qRaw: '0', qFmt: 'decimal' },
-  { label: '8-bit Max (255 × 255)', bits: 8, signedMode: 'unsigned', mRaw: '255', mFmt: 'decimal', qRaw: '255', qFmt: 'decimal' },
+  { label: '8-bit Unsigned Max (255 × 255)', bits: 8, signedMode: 'unsigned', mRaw: '255', mFmt: 'decimal', qRaw: '255', qFmt: 'decimal' },
   { label: '8-bit Signed (-13 × 9)', bits: 8, signedMode: 'signed', mRaw: '-13', mFmt: 'decimal', qRaw: '9', qFmt: 'decimal' },
   { label: '8-bit Signed (-12 × -7)', bits: 8, signedMode: 'signed', mRaw: '-12', mFmt: 'decimal', qRaw: '-7', qFmt: 'decimal' },
-  { label: '64-bit Large', bits: 64, signedMode: 'unsigned', mRaw: '4294967295', mFmt: 'decimal', qRaw: '123456789', qFmt: 'decimal' },
+  { label: '64-bit Large Input', bits: 64, signedMode: 'unsigned', mRaw: '4294967295', mFmt: 'decimal', qRaw: '123456789', qFmt: 'decimal' },
 ];
 
 /**
@@ -226,7 +225,6 @@ export function MultiplierTab({ bits, onChangeBits }: MultiplierTabProps) {
               </div>
               <div className="kpi-sub" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.4rem' }}>
                 <span>Hex: {result.productHex}</span>
-                <CopyButton text={result.productBinary!} label="Binary" />
               </div>
             </div>
           </div>

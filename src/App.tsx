@@ -48,7 +48,7 @@ export function App() {
           </div>
 
           <div className="bitwidth-control" aria-label="Data Size Selector">
-            <span className="bitwidth-label">Data Size:</span>
+            <span className="bitwidth-label">Data Size (bits):</span>
             {BIT_PRESETS.map((preset) => (
               <button
                 key={preset}
@@ -56,7 +56,7 @@ export function App() {
                 className={`preset-pill ${bits === preset ? 'active' : ''}`}
                 onClick={() => handleSetBits(preset)}
               >
-                {preset}b
+                {preset}
               </button>
             ))}
             <div className="bitwidth-custom">
@@ -83,7 +83,7 @@ export function App() {
             onClick={() => setActiveTab('converter')}
           >
             <ArrowRightLeft size={16} />
-            1. Decimal → Binary Converter
+            1. Decimal to Binary Converter
           </button>
           <button
             type="button"
@@ -91,7 +91,7 @@ export function App() {
             onClick={() => setActiveTab('multiplier')}
           >
             <Cpu size={16} />
-            2. Sequential Multiplier
+            2. Sequential Circuit Multiplier
           </button>
           <button
             type="button"

@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, ArrowRightLeft } from 'lucide-react';
 import { convertDecimalToBinary, groupBinaryBits } from '../core/integerMachine';
-import { CopyButton } from './CopyButton';
 
 interface ConverterTabProps {
   bits: number;
@@ -15,15 +14,15 @@ interface ConverterPreset {
 }
 
 const CONVERTER_PRESETS: ConverterPreset[] = [
-  { label: 'Normal (+13, 8-bit)', decimal: '13', bits: 8 },
-  { label: 'Negative (-13, 8-bit)', decimal: '-13', bits: 8 },
-  { label: 'Zero (0, 4-bit)', decimal: '0', bits: 4 },
+  { label: '8-bit Normal (+13)', decimal: '13', bits: 8 },
+  { label: '8-bit Negative (-13)', decimal: '-13', bits: 8 },
+  { label: '4-bit Zero (0)', decimal: '0', bits: 4 },
   { label: '4-bit Signed Min (-8)', decimal: '-8', bits: 4 },
-  { label: '8-bit Unsigned Max (255)', decimal: '255', bits: 8 },
-  { label: 'Out-of-Bounds (+300, 8-bit)', decimal: '300', bits: 8 },
-  { label: '64-bit Large (+)', decimal: '9223372036854775807', bits: 64 },
-  { label: '64-bit Min (-)', decimal: '-9223372036854775808', bits: 64 },
-  { label: '128-bit (>64 bits)', decimal: '340282366920938463463374607431768211455', bits: 128 },
+  { label: '8-bit Unsigned Max (+255)', decimal: '255', bits: 8 },
+  { label: '8-bit Out-of-Bounds (+300)', decimal: '300', bits: 8 },
+  { label: '64-bit Signed Max', decimal: '9223372036854775807', bits: 64 },
+  { label: '64-bit Signed Min', decimal: '-9223372036854775808', bits: 64 },
+  { label: '128-bit Unsigned Max', decimal: '340282366920938463463374607431768211455', bits: 128 },
 ];
 
 /**
@@ -120,7 +119,6 @@ export function ConverterTab({ bits, onChangeBits }: ConverterTabProps) {
                   <span className="mono-value" data-testid="unsigned-grouped">
                     {result.unsigned.groupedBinary}
                   </span>
-                  <CopyButton text={result.unsigned.binary!} label="Binary" />
                 </div>
 
                 <div className="meta-row">
@@ -162,13 +160,15 @@ export function ConverterTab({ bits, onChangeBits }: ConverterTabProps) {
                   <span className="mono-value" data-testid="signed-grouped">
                     {result.signed.groupedBinary}
                   </span>
-                  <CopyButton text={result.signed.binary!} label="Binary" />
                 </div>
 
                 <div className="meta-row">
                   <span>
                     Sign Bit (MSB): <code>{result.signed.signBit}</code> (
                     {result.signed.signBit === '1' ? 'Negative' : 'Non-negative'})
+                  </span>
+                  <span>
+                    Raw: <code>{result.signed.binary}</code>
                   </span>
                   <span>
                     Hex: <code>{result.signed.hex}</code>
