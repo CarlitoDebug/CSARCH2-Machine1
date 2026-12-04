@@ -2,7 +2,7 @@
 
 A web-based **Integer Arithmetic and Conversion Simulator** built for **CSARCH2 (Computer Architecture 2)** using **React, TypeScript, Vite**, and arbitrary-precision **`BigInt`** arithmetic (supporting **2-bit to 64-bit and beyond**).
 
-- **Live Deployment**: [https://carlitodebug.github.io/CSARCH2-Machine1/](https://carlitodebug.github.io/CSARCH2-Machine1/) *(auto-deployed via GitHub Actions on push to `main`)*
+- **Live Deployment**: [https://carlitodebug.github.io/CSARCH2-Machine1/]
 - **Video Walkthrough (YouTube)**: `TODO: Add your 5–8 minute YouTube walkthrough link here`
 - **Analysis Write-Up**: [ANALYSIS.md](./ANALYSIS.md)
 - **Test Case Screenshots**: [docs/screenshots/](./docs/screenshots/)
